@@ -26,6 +26,18 @@ Right now the fastest way to validate the new UI shell is:
 
 This keeps the session main flow available while v2 backend routes are still being migrated.
 
+For local HTTP-only validation, you can also run a second legacy backend with:
+
+```bash
+SECURE_COOKIES=0 CHAT_PORT=7761 node chat-server.mjs
+```
+
+Then start the new frontend with:
+
+```bash
+ENJOYLIFE_LEGACY_API_ORIGIN=http://127.0.0.1:7761 npm run dev:web
+```
+
 ## Local development
 
 Backend:
