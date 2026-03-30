@@ -46,4 +46,13 @@ Legacy bridge endpoints:
 - `GET /v2/domain/bridge`
 - `GET /v2/domain/legacy-sessions`
 
-The legacy bridge is intentionally a stub for now. The next migration step is to wire the current Session/Run truth into that adapter without letting legacy details leak into route handlers.
+Copied main-flow bridge endpoints:
+
+- `GET /api/auth/me`
+- `GET /api/sessions`
+- `POST /api/sessions`
+- `GET /api/sessions/:sessionId`
+- `GET /api/sessions/:sessionId/events`
+- `POST /api/sessions/:sessionId/messages`
+
+The adapter currently bridges to the legacy owner API over HTTP. That keeps the current Session main flow available while we migrate v2 route-by-route.

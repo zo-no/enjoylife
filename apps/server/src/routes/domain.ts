@@ -12,12 +12,11 @@ export function registerDomainRoutes(app: FastifyInstance, deps: V2RouteDependen
       adapter: await deps.adapter.getStatus(),
     }));
 
-    scope.get('/legacy-sessions', async (_request, reply) => {
-      reply.code(501);
+    scope.get('/legacy-sessions', async () => {
+      const result = await deps.adapter.listSessions();
       return {
-        ok: false,
-        error: 'legacy_domain_not_wired',
-        message: 'This route will be backed by the existing Session store in a later migration step.',
+        ok: true,
+        ...result,
       };
     });
   }, { prefix: '/v2/domain' });

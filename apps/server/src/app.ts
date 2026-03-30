@@ -12,7 +12,7 @@ export function buildApp(options: BuildAppOptions = {}): FastifyInstance {
   const app = fastify({
     logger: true,
   });
-  const adapter = createLegacyDomainAdapter();
+  const adapter = createLegacyDomainAdapter(config);
 
   app.get('/', async () => ({
     ok: true,

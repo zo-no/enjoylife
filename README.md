@@ -18,25 +18,23 @@ This repository intentionally starts as a clean v2 project instead of continuing
 
 ## Validation mode
 
-Right now the fastest way to validate the new UI shell is:
+Right now the main-flow copy works like this:
 
-- run `apps/web` as the new frontend
-- point it at the legacy local API on `http://127.0.0.1:7760`
-- run `apps/server` separately as the new backend skeleton on `http://127.0.0.1:8780`
+- `apps/web` talks only to Enjoylife's own `/api`
+- `apps/server` bridges those calls into the legacy owner API
+- the legacy Session/Run truth remains untouched while v2 is migrated route-by-route
 
-This keeps the session main flow available while v2 backend routes are still being migrated.
-
-For local HTTP-only validation, you can also run a second legacy backend with:
+For local validation:
 
 ```bash
-SECURE_COOKIES=0 CHAT_PORT=7761 node chat-server.mjs
+ENJOYLIFE_LEGACY_API_TOKEN=YOUR_TOKEN npm run dev:server
+npm run dev:web
 ```
 
-Then start the new frontend with:
+If `ENJOYLIFE_LEGACY_API_TOKEN` is omitted, the server also tries to read a token from:
 
-```bash
-ENJOYLIFE_LEGACY_API_ORIGIN=http://127.0.0.1:7761 npm run dev:web
-```
+- `~/.config/melody-sync/auth.json`
+- `~/.config/remotelab/auth.json`
 
 ## Local development
 
